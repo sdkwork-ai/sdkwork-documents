@@ -1,6 +1,6 @@
 import { BookOpen, Bot, Brain, Cloud, CreditCard, FileScan, HardDrive, ImageIcon, Layout, Server, Settings, Sparkles, Video, Volume2, } from 'lucide-react';
-import { isOpenApiDocument, isOpenApiOperation, isOpenApiParameter, OPEN_API_OPERATION_METHODS, } from "./openapiTypes.js";
-import { generateOpenApiSchemaExample, getDocumentedRequestSchema, getDocumentedResponseMediaType, getOpenApiMediaExample, getOpenApiSchemaName, schemaToApiParameters, schemaToTypeLabel, } from "./openapiSchemaRuntime.js";
+import { isOpenApiDocument, isOpenApiOperation, isOpenApiParameter, OPEN_API_OPERATION_METHODS, } from './openapiTypes.js';
+import { generateOpenApiSchemaExample, getDocumentedRequestSchema, getDocumentedResponseMediaType, getOpenApiMediaExample, getOpenApiSchemaName, schemaToApiParameters, schemaToTypeLabel, } from './openapiSchemaRuntime.js';
 import { APP_API_PREFIX, BACKEND_API_PREFIX, CLOUD_API_PREFIX, OPEN_API_PREFIX, getDocumentsReferenceRuntime, } from '@sdkwork/documents-pc-commons/runtime';
 export const API_SCHEMA_TABS_URL = '/openapi/schema-tabs.json';
 export const LEGACY_OPENAPI_URL = '/openapi.json';

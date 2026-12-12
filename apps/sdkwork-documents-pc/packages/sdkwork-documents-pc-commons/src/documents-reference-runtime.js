@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useContext, useEffect } from 'react';
-import { registerDocumentsReferenceRuntime } from "./documents-sdk-client.js";
+import { registerDocumentsReferenceRuntime } from './documents-sdk-client.js';
 export const APP_API_PREFIX = '/app/v3/api';
 export const BACKEND_API_PREFIX = '/backend/v3/api';
 export const DOCUMENTS_OPEN_API_PREFIX = '/doc/v3/api';

@@ -1,4 +1,4 @@
-import { generateOpenApiSchemaExample, getDocumentedRequestSchema } from "./openapiSchemaRuntime.js";
+import { generateOpenApiSchemaExample, getDocumentedRequestSchema } from './openapiSchemaRuntime.js';
 function normalizeRowKey(value) {
     if (typeof value !== 'string') {
         return '';
