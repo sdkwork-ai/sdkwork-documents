@@ -61,6 +61,11 @@
     {
       "file": "TEST_SPEC.md",
       "path": "../sdkwork-specs/TEST_SPEC.md"
+    },
+    {
+      "file": "CERTIFICATE_SPEC.md",
+      "path": "../sdkwork-specs/CERTIFICATE_SPEC.md",
+      "purpose": "Certificate inventory, wildcard coverage key, issuance, renewal, and TLS serving rules."
     }
   ],
   "contracts": {
