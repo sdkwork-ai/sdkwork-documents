@@ -1,5 +1,5 @@
-import { readApiRecord } from "./api-result.js";
-import { dispatchPortalSessionChange } from "./portal-session-events.js";
+import { readApiRecord } from './api-result.js';
+import { dispatchPortalSessionChange } from './portal-session-events.js';
 const APP_SESSION_STORAGE_KEY = 'sdkwork.documents.appSession.v1';
 const LEGACY_HOST_SESSION_STORAGE_KEYS = ['sdkwork.cloudRouter.appSession.v1'];
 const EXPIRY_SKEW_SECONDS = 30;

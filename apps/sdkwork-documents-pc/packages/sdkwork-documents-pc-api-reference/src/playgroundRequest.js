@@ -1,5 +1,5 @@
 import { resolveApiRequestUrl } from '@sdkwork/documents-pc-commons/runtime';
-import { getDocumentedRequestSchema, resolveOpenApiSchema } from "./openapiSchemaRuntime.js";
+import { getDocumentedRequestSchema, resolveOpenApiSchema } from './openapiSchemaRuntime.js';
 const ACCESS_TOKEN_HEADER = 'Access-Token';
 export const FORBIDDEN_HEADER_NAMES = new Set([
     'accept-encoding',
