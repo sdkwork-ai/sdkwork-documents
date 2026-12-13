@@ -1,5 +1,5 @@
-import { getStoredAppSessionAccessToken, getStoredAppSessionAuthToken, } from './app-session-token.js';
-import { PORTAL_SESSION_CHANGE_EVENT } from './portal-session-events.js';
+import { getStoredAppSessionAccessToken, getStoredAppSessionAuthToken, } from "./app-session-token.js";
+import { PORTAL_SESSION_CHANGE_EVENT } from "./portal-session-events.js";
 export function buildPortalAuthLoginRedirect(location) {
     const returnPath = `${normalizePortalPathname(location.pathname)}${location.search ?? ''}${location.hash ?? ''}`;
     return `/auth/login?redirect=${encodeURIComponent(returnPath)}`;

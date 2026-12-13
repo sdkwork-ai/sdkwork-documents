@@ -1,4 +1,4 @@
-import { asOpenApiJsonSchema } from './openapiTypes.js';
+import { asOpenApiJsonSchema } from "./openapiTypes.js";
 export function getJsonRequestSchema(requestBody) {
     return asOpenApiJsonSchema(getJsonLikeMediaType(requestBody?.content)?.mediaType.schema);
 }

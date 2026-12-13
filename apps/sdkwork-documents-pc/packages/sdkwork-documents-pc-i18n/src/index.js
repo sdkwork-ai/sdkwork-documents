@@ -1,6 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { documentsPcMessages } from './resources/index.js';
+import { documentsPcMessages } from "./resources/index.js";
 const getBrowserLanguage = () => {
     const userSelected = globalThis.localStorage?.getItem('user_explicit_lang');
     if (userSelected) {
@@ -73,5 +73,5 @@ void i18n.use(initReactI18next).init({
     },
 });
 export { navigationMessages, resources };
-export { documentsPcMessages, publicApiReferenceMessages, publicDocsMessages, publicLegalMessages, publicSdkReferenceMessages, } from './resources/index.js';
+export { documentsPcMessages, publicApiReferenceMessages, publicDocsMessages, publicLegalMessages, publicSdkReferenceMessages, } from "./resources/index.js";
 //# sourceMappingURL=index.js.map

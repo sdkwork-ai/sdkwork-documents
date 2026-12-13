@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import { calculateAdaptiveTabIds } from '../adaptive-tabs-layout.js';
+import { calculateAdaptiveTabIds } from "../adaptive-tabs-layout.js";
 const tabClassName = (isActive, variant) => {
     if (variant === 'pill') {
         return `flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${isActive
