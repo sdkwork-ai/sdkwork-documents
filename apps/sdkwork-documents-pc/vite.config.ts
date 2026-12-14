@@ -164,6 +164,8 @@ export default defineConfig(({ mode }) => {
       documentsRuntimeEnvPlugin(), react(), tailwindcss(),
     ],
     resolve: {
+      // React must resolve to one instance: a second copy makes every hook in it read a null dispatcher.
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(configDir, '.'),
       },
