@@ -21,7 +21,6 @@
     "@sdkwork/documents-pc-commons": "workspace:*",
     "lucide-react": "^0.511.0",
     "motion": "^12.38.0",
-    "react": "^19.1.0",
     "react-i18next": "catalog:",
     "@sdkwork/sdk-common": "workspace:*"
   },
@@ -37,5 +36,8 @@
     "capability": "sdk-reference",
     "surface": "pc-feature",
     "status": "ready"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
   }
 }

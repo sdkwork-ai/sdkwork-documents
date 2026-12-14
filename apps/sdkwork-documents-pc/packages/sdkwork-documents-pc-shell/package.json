@@ -23,8 +23,6 @@
     "@sdkwork/documents-pc-legal": "workspace:*",
     "@sdkwork/documents-pc-sdk-reference": "workspace:*",
     "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
     "react-i18next": "catalog:",
     "react-router-dom": "^7.14.0"
   },
@@ -40,5 +38,9 @@
     "capability": "documents",
     "surface": "pc-shell",
     "status": "ready"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
   }
 }

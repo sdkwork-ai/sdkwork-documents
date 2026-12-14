@@ -23,7 +23,6 @@
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
     "react-i18next": "catalog:",
     "react-router-dom": "^7.14.0"
   },
@@ -38,5 +37,8 @@
     "capability": "public-documents",
     "surface": "pc-feature",
     "status": "ready"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
   }
 }
