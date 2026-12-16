@@ -8,32 +8,67 @@
       {
         "code": "documents.admin.delete",
         "description": "Permission documents.admin.delete",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_admin"
       },
       {
         "code": "documents.admin.read",
         "description": "Permission documents.admin.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_admin"
       },
       {
         "code": "documents.admin.write",
         "description": "Permission documents.admin.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_admin"
       },
       {
         "code": "documents.capabilities.read",
         "description": "Permission documents.capabilities.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_capabilities"
       },
       {
         "code": "documents.read",
         "description": "Permission documents.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_documents"
       },
       {
         "code": "documents.write",
         "description": "Permission documents.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "documents.documents_documents"
+      }
+    ],
+    "groups": [
+      {
+        "code": "documents.documents_admin",
+        "name": "Admin",
+        "description": "Permission bundle owned by documents for admin",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "documents.documents_capabilities",
+        "name": "Capabilities",
+        "description": "Permission bundle owned by documents for capabilities",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "documents.documents_documents",
+        "name": "Documents",
+        "description": "Permission bundle owned by documents for documents",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
       }
     ]
   }
