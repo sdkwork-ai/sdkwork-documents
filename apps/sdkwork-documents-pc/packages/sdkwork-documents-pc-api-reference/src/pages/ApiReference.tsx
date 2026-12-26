@@ -16,6 +16,7 @@ import { AdaptiveTabs } from '@sdkwork/documents-pc-commons/adaptive-tabs';
 import type { ApiReferenceEndpoint } from '../openapiTypes';
 import {
   buildApiCategorySidebarTree,
+  createApiReferenceEndpointKey,
   createApiReferenceSystemSummaries,
   getApiSystemDisplayName,
   getDefaultApiReferenceEndpoint,
@@ -45,7 +46,7 @@ export function ApiReference() {
   const activateSystem = (system: ApiSystemData) => {
     setActiveSystem(system.id);
     const defaultEndpoint = getDefaultApiReferenceEndpoint(system);
-    setActiveEndpointId(defaultEndpoint?.id ?? '');
+    setActiveEndpointId(defaultEndpoint ? createApiReferenceEndpointKey(defaultEndpoint) : '');
   };
 
   const loadAndActivateSystem = async (system: ApiSystemData) => {
@@ -150,7 +151,9 @@ export function ApiReference() {
   let activeEndpoint: ApiReferenceEndpoint | null = null;
   if (activeSystemData) {
     for (const category of activeSystemData.categories) {
-      const endpoint = category.endpoints.find(e => e.id === activeEndpointId);
+      const endpoint = category.endpoints.find((item) => (
+        createApiReferenceEndpointKey(item) === activeEndpointId
+      ));
       if (endpoint) {
         activeEndpoint = endpoint;
         break;
@@ -165,8 +168,8 @@ export function ApiReference() {
   const activeSystemDisplayName = activeSystemData ? getApiSystemDisplayName(activeSystemData) : t('api.title');
   const activeSystemIsPlanned = activeSystemData?.status === 'planned';
 
-  const handleEndpointClick = (endpointId: string) => {
-    setActiveEndpointId(endpointId);
+  const handleEndpointClick = (endpointKey: string) => {
+    setActiveEndpointId(endpointKey);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -174,12 +177,13 @@ export function ApiReference() {
     setCollapsedGroups((current) => toggleReferenceSidebarGroup(current, activeSystem, categoryId));
   };
 
-  const renderEndpointItem = (endpoint: ApiReferenceEndpoint, compact = false) => {
-    const isActive = activeEndpointId === endpoint.id;
+  const renderEndpointItem = (endpoint: ApiReferenceEndpoint, index: number, compact = false) => {
+    const endpointKey = createApiReferenceEndpointKey(endpoint);
+    const isActive = activeEndpointId === endpointKey;
     return (
-      <li key={endpoint.id}>
+      <li key={`${endpointKey}#${index}`}>
         <button
-          onClick={() => handleEndpointClick(endpoint.id)}
+          onClick={() => handleEndpointClick(endpointKey)}
           className={`w-full flex items-center gap-3 text-left px-2 py-2 text-[13px] rounded-lg transition-all ${
             compact ? 'pl-3' : ''
           } ${
@@ -230,7 +234,7 @@ export function ApiReference() {
             >
               {node.endpoints.length > 0 && (
                 <ul className="space-y-0.5">
-                  {node.endpoints.map((endpoint) => renderEndpointItem(endpoint))}
+                  {node.endpoints.map((endpoint, index) => renderEndpointItem(endpoint, index))}
                 </ul>
               )}
               {node.children.map((child) => renderSidebarChildNode(child, 1))}
@@ -276,7 +280,7 @@ export function ApiReference() {
             >
               {node.endpoints.length > 0 && (
                 <ul className="space-y-0.5">
-                  {node.endpoints.map((endpoint) => renderEndpointItem(endpoint))}
+                  {node.endpoints.map((endpoint, index) => renderEndpointItem(endpoint, index))}
                 </ul>
               )}
               {node.children.map((child) => renderSidebarChildNode(child, depth + 1))}
@@ -487,7 +491,7 @@ export function ApiReference() {
                   </motion.div>
                 ) : activeEndpoint && activeSystemData ? (
                   <motion.div
-                    key={activeEndpoint.id}
+                    key={createApiReferenceEndpointKey(activeEndpoint)}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}

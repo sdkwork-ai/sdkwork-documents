@@ -17,7 +17,11 @@ import { AdaptiveTabs } from '@sdkwork/documents-pc-commons/adaptive-tabs';
 import { resolveDocumentsRuntimeBoolean } from '@sdkwork/documents-pc-commons/runtime';
 import { SdkEndpointView } from '../components/SdkEndpointView';
 import type { ApiReferenceEndpoint } from '@sdkwork/documents-pc-api-reference/openapiTypes';
-import { getApiSystemDisplayName, type ApiCategorySidebarNode } from '@sdkwork/documents-pc-api-reference/apiReferenceSchemaTabs';
+import {
+  createApiReferenceEndpointKey,
+  getApiSystemDisplayName,
+  type ApiCategorySidebarNode,
+} from '@sdkwork/documents-pc-api-reference/apiReferenceSchemaTabs';
 import type { OpenApiDocument } from '@sdkwork/documents-pc-api-reference/openapiTypes';
 import type { SdkReferenceSystem, SdkReferenceSystemData, GeneratedSdkToolConfig } from '../sdkReferenceRuntime';
 import {
@@ -181,7 +185,9 @@ export function SdkReference() {
 
     if (activeEndpointId !== 'overview') {
       const endpointExists = activeSystemData?.categories.some((category) => (
-        category.endpoints.some((endpoint) => endpoint.id === activeEndpointId)
+        category.endpoints.some((endpoint) => (
+          createApiReferenceEndpointKey(endpoint) === activeEndpointId
+        ))
       ));
       if (!endpointExists) {
         setActiveEndpointId('overview');
@@ -293,7 +299,9 @@ export function SdkReference() {
   };
 
   const sidebarTree = activeSystemData ? filterReferenceSidebarTree(buildSdkReferenceSidebarTree(activeSystemData.categories), searchQuery) : [];
-  const activeEndpoint = activeSystemData?.categories.flatMap(c => c.endpoints).find(e => e.id === activeEndpointId);
+  const activeEndpoint = activeSystemData?.categories.flatMap(c => c.endpoints).find((endpoint) => (
+    createApiReferenceEndpointKey(endpoint) === activeEndpointId
+  ));
 
   const handleEndpointClick = (id: string) => {
     setActiveEndpointId(id);
@@ -303,12 +311,13 @@ export function SdkReference() {
     setCollapsedGroups((current) => toggleReferenceSidebarGroup(current, activeSystem, categoryId));
   };
 
-  const renderEndpointItem = (endpoint: ApiReferenceEndpoint, compact = false) => {
-    const isActive = activeEndpointId === endpoint.id;
+  const renderEndpointItem = (endpoint: ApiReferenceEndpoint, index: number, compact = false) => {
+    const endpointKey = createApiReferenceEndpointKey(endpoint);
+    const isActive = activeEndpointId === endpointKey;
     return (
-      <li key={endpoint.id}>
+      <li key={`${endpointKey}#${index}`}>
         <button
-          onClick={() => handleEndpointClick(endpoint.id)}
+          onClick={() => handleEndpointClick(endpointKey)}
           className={`w-full flex items-center gap-3 text-left px-2 py-2 text-[13px] rounded-lg transition-all ${
             compact ? 'pl-3' : ''
           } ${
@@ -359,7 +368,7 @@ export function SdkReference() {
             >
               {node.endpoints.length > 0 && (
                 <ul className="space-y-0.5">
-                  {node.endpoints.map((endpoint) => renderEndpointItem(endpoint))}
+                  {node.endpoints.map((endpoint, index) => renderEndpointItem(endpoint, index))}
                 </ul>
               )}
               {node.children.map((child) => renderSidebarChildNode(child, 1))}
@@ -405,7 +414,7 @@ export function SdkReference() {
             >
               {node.endpoints.length > 0 && (
                 <ul className="space-y-0.5">
-                  {node.endpoints.map((endpoint) => renderEndpointItem(endpoint))}
+                  {node.endpoints.map((endpoint, index) => renderEndpointItem(endpoint, index))}
                 </ul>
               )}
               {node.children.map((child) => renderSidebarChildNode(child, depth + 1))}
@@ -718,7 +727,7 @@ export function SdkReference() {
           ) : (
             activeEndpoint && activeSdkConfig && activeSystemData && (
               <SdkEndpointView
-                key={activeEndpoint.id}
+                key={createApiReferenceEndpointKey(activeEndpoint)}
                 endpoint={activeEndpoint}
                 requestBaseUrl={activeSystemData.requestBaseUrl}
                 sdkData={activeSdkConfig}

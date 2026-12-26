@@ -25,6 +25,7 @@ import type { ApiReferenceEndpoint, OpenApiDocument } from '../openapiTypes';
 import { ApiEndpointView } from '../components/ApiEndpointView';
 import {
   buildApiCategoriesFromOpenApiDocument,
+  createApiReferenceEndpointKey,
   type ApiCategory,
 } from '../apiReferenceSchemaTabs';
 
@@ -364,11 +365,17 @@ function ApiSurfaceDrawer({
       return;
     }
     setActiveEndpointId((current) => (
-      current && endpoints.some((endpoint) => endpoint.id === current) ? current : endpoints[0]!.id
+      current && endpoints.some((endpoint) => (
+        createApiReferenceEndpointKey(endpoint) === current
+      ))
+        ? current
+        : createApiReferenceEndpointKey(endpoints[0]!)
     ));
   }, [endpoints]);
 
-  const activeEndpoint = endpoints.find((endpoint) => endpoint.id === activeEndpointId) ?? null;
+  const activeEndpoint = endpoints.find((endpoint) => (
+    createApiReferenceEndpointKey(endpoint) === activeEndpointId
+  )) ?? null;
   const requestBaseUrl = useMemo(() => {
     if (!detail) return '';
     const prefix = detail.surface.apiPrefix;
@@ -432,13 +439,14 @@ function ApiSurfaceDrawer({
                       {category.name}
                     </h4>
                     <div className="space-y-0.5">
-                      {category.endpoints.map((endpoint) => {
-                        const active = endpoint.id === activeEndpointId;
+                      {category.endpoints.map((endpoint, index) => {
+                        const endpointKey = createApiReferenceEndpointKey(endpoint);
+                        const active = endpointKey === activeEndpointId;
                         return (
                           <button
-                            key={endpoint.id}
+                            key={`${endpointKey}#${index}`}
                             type="button"
-                            onClick={() => setActiveEndpointId(endpoint.id)}
+                            onClick={() => setActiveEndpointId(endpointKey)}
                             className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition ${
                               active
                                 ? 'bg-white font-semibold text-slate-900 shadow-sm dark:bg-white/10 dark:text-white'

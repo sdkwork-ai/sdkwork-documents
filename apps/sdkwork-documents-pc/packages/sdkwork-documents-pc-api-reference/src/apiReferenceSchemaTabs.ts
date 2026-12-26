@@ -288,9 +288,16 @@ export async function loadApiReferenceSystem(
   return system;
 }
 
+export function createApiReferenceEndpointKey(
+  endpoint: Pick<ApiReferenceEndpoint, 'id' | 'method' | 'path'>,
+): string {
+  return `${endpoint.method.toUpperCase()} ${endpoint.path} [${endpoint.id}]`;
+}
+
 export function buildApiCategorySidebarTree(categories: ApiCategory[]): ApiCategorySidebarNode[] {
   const rootNodes: ApiCategorySidebarNode[] = [];
   const nodeMap: Record<string, ApiCategorySidebarNode> = {};
+  const usedNodeIds = new Set<string>();
 
   sortApiCategories(categories).forEach((category) => {
     const segments = splitApiCategoryPath(category.name);
@@ -301,7 +308,7 @@ export function buildApiCategorySidebarTree(categories: ApiCategory[]): ApiCateg
       let node = nodeMap[fullName];
       if (!node) {
         node = {
-          id: createApiSidebarNodeId(fullName),
+          id: allocateApiReferenceId(createApiSidebarNodeId(fullName), usedNodeIds),
           name: segment,
           fullName,
           endpoints: [],
@@ -693,8 +700,10 @@ function normalizeApiSchemaServiceGroup(value: unknown): ApiSchemaServiceGroup |
   };
 }
 
-function openApiDocumentToCategories(spec: OpenApiDocument): ApiCategory[] {  const categoriesMap: Record<string, ApiCategory> = {};
+function openApiDocumentToCategories(spec: OpenApiDocument): ApiCategory[] {
+  const categoriesMap: Record<string, ApiCategory> = {};
   const categorySortOrders = openApiTagSortOrders(spec);
+  const usedCategoryIds = new Set<string>();
 
   Object.entries(spec.paths).forEach(([path, pathItem]: [string, OpenApiPathItem]) => {
     Object.entries(pathItem).forEach(([method, operation]) => {
@@ -703,7 +712,7 @@ function openApiDocumentToCategories(spec: OpenApiDocument): ApiCategory[] {  co
       const tag = operation.tags?.[0] || 'Default';
       if (!categoriesMap[tag]) {
         categoriesMap[tag] = {
-          id: tag.toLowerCase().replace(/\s+/g, '-'),
+          id: allocateApiReferenceId(tag.toLowerCase().replace(/\s+/g, '-'), usedCategoryIds),
           name: tag,
           endpoints: [],
           sortOrder: categorySortOrders[tag],
@@ -1050,6 +1059,18 @@ function openApiTagSortOrders(spec: OpenApiDocument): Record<string, number> {
 
 function createApiSidebarNodeId(fullName: string): string {
   return fullName.toLowerCase().replace(/\s+/g, '-');
+}
+
+function allocateApiReferenceId(baseId: string, usedIds: Set<string>): string {
+  const base = baseId || 'default';
+  let candidate = base;
+  let suffix = 2;
+  while (usedIds.has(candidate)) {
+    candidate = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  usedIds.add(candidate);
+  return candidate;
 }
 
 function categorySortKey(categoryName: string): string[] {
