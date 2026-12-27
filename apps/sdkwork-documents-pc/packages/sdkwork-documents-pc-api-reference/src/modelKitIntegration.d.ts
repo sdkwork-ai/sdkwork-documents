@@ -4,9 +4,9 @@ export declare const MODELKIT_APP_KEY = "sdkwork-local-router-sdkwork-modelkit-p
 export declare const MODELKIT_STORE_URL = "https://sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc";
 export declare const MODELKIT_SCHEME = "modelkit://config";
 export declare const MODELKIT_DOWNLOAD_URLS: {
-    readonly windows: "https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/windows/x64/app.zip";
-    readonly macos: "https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/macos/universal/app.dmg";
-    readonly linux: "https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/linux/generic/x64/app.AppImage";
+    readonly windows: 'https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/windows/x64/app.zip';
+    readonly macos: 'https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/macos/universal/app.dmg';
+    readonly linux: 'https://cdn.sdkwork.com/apps/sdkwork-local-router-sdkwork-modelkit-pc/STABLE/0.0.0/linux/generic/x64/app.AppImage';
 };
 export type ModelKitInstallStatus = 'unknown' | 'checking' | 'installed' | 'missing';
 export interface ModelKitDeepLinkPayload {
