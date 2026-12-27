@@ -756,3 +756,24 @@ VALUES
     (gen_random_uuid(), 100001, 'sdkwork-cloudrouter', 'standard', '行业规范', 'Industry standards',
      'GDPR、PIPL、ISO 27001、SOC 2 等合规规范。', 20, 'active')
 ON CONFLICT (tenant_id, app_key, slug) DO NOTHING;
+
+-- Reference/FK supporting indexes (DATABASE_SPEC.md section 10.1, DB180;
+-- baseline parity with the online migration below).
+CREATE INDEX IF NOT EXISTS idx_documents_api_surface_module_id
+    ON documents_api_surface (module_id);
+CREATE INDEX IF NOT EXISTS idx_documents_api_schema_surface_id
+    ON documents_api_schema (surface_id);
+CREATE INDEX IF NOT EXISTS idx_documents_api_operation_surface_id
+    ON documents_api_operation (surface_id);
+CREATE INDEX IF NOT EXISTS idx_documents_api_surface_category_surface_id
+    ON documents_api_surface_category (surface_id);
+CREATE INDEX IF NOT EXISTS idx_documents_sdk_family_module_id
+    ON documents_sdk_family (module_id);
+CREATE INDEX IF NOT EXISTS idx_documents_sdk_release_sdk_family_id
+    ON documents_sdk_release (sdk_family_id);
+CREATE INDEX IF NOT EXISTS idx_documents_sdk_category_sdk_family_id
+    ON documents_sdk_category (sdk_family_id);
+CREATE INDEX IF NOT EXISTS idx_documents_document_revision_document_id
+    ON documents_document_revision (document_id);
+CREATE INDEX IF NOT EXISTS idx_documents_document_tag_tag_id
+    ON documents_document_tag (tag_id);
