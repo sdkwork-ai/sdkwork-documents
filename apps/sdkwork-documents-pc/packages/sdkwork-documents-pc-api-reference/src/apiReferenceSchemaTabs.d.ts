@@ -65,6 +65,7 @@ export declare function sortApiSchemaTabs(tabs: ApiSchemaTab[]): ApiSchemaTab[];
 export declare function loadApiReferenceSchemaTabs(fetchJson?: ApiReferenceFetchJson): Promise<ApiSchemaTabsDocument>;
 export declare function createApiReferenceSystemSummaries(manifest: ApiSchemaTabsDocument): ApiSystemData[];
 export declare function loadApiReferenceSystem(tab: ApiSchemaTab, fetchJson?: ApiReferenceFetchJson): Promise<ApiSystemData>;
+export declare function createApiReferenceEndpointKey(endpoint: Pick<ApiReferenceEndpoint, 'id' | 'method' | 'path'>): string;
 export declare function buildApiCategorySidebarTree(categories: ApiCategory[]): ApiCategorySidebarNode[];
 export declare function loadApiReferenceSystems(fetchJson?: ApiReferenceFetchJson): Promise<ApiSystemData[]>;
 /**
