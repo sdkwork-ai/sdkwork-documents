@@ -1,6 +1,8 @@
 use std::path::PathBuf;
 
-use sdkwork_database_spi::{DefaultDatabaseModule, LocaleTag, SeedProfile, SeedProvider};
+use sdkwork_database_spi::{
+    DefaultDatabaseModule, LocaleTag, OemSeedScope, SeedProfile, SeedProvider,
+};
 
 /// The gateway applies the documents seed plan on startup. Guard the contract
 /// that makes that useful: boot seeding is enabled and the standard profile
@@ -16,10 +18,19 @@ async fn documents_manifest_boot_seeds_the_developer_catalog() {
         "documents must seed on boot so gateway startup initializes the catalog"
     );
 
+    let birdcoder_scope = OemSeedScope {
+        key: "birdcoder".to_owned(),
+        domain: "birdcoder.com".to_owned(),
+        tenant_id: "100001".to_owned(),
+        organization_id: "0".to_owned(),
+        modules: Vec::new(),
+        features: Vec::new(),
+    };
     let plan = module
-        .resolve_seed_plan(
+        .resolve_seed_plan_for_oem(
             &LocaleTag("zh-CN".to_owned()),
             &SeedProfile("standard".to_owned()),
+            Some(&birdcoder_scope),
         )
         .await
         .expect("resolve documents standard seed plan");
@@ -43,13 +54,40 @@ async fn documents_manifest_boot_seeds_the_developer_catalog() {
         "121_sdk_releases_01.sql",
         "200_platform_policies.sql",
         "210_industry_standards.sql",
-        "220_application_documents.sql",
     ] {
         assert!(
             names.iter().any(|name| name == expected),
             "missing catalog seed {expected} in {names:?}"
         );
     }
+    let oem_names: Vec<String> = plan
+        .oem_scripts
+        .iter()
+        .filter_map(|path| path.file_name().and_then(|name| name.to_str()))
+        .map(str::to_owned)
+        .collect();
+    assert!(
+        oem_names.iter().any(|name| name == "220_application_documents.sql"),
+        "missing BirdCoder OEM application documents in {oem_names:?}"
+    );
+
+    let aidaxuesheng_scope = OemSeedScope {
+        key: "aidaxuesheng".to_owned(),
+        domain: "aidaxuesheng.com".to_owned(),
+        ..birdcoder_scope
+    };
+    let aidaxuesheng_plan = module
+        .resolve_seed_plan_for_oem(
+            &LocaleTag("zh-CN".to_owned()),
+            &SeedProfile("standard".to_owned()),
+            Some(&aidaxuesheng_scope),
+        )
+        .await
+        .expect("resolve aidaxuesheng seed plan");
+    assert!(
+        aidaxuesheng_plan.oem_scripts.is_empty(),
+        "aidaxuesheng must not receive BirdCoder application documents"
+    );
 }
 
 /// A fresh install must expose the bootstrap policies and industry references.
@@ -98,28 +136,30 @@ fn platform_document_seeds_cover_policies_and_industry_standards() {
 #[test]
 fn application_document_seeds_cover_birdcoder_pages() {
     let app_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let documents = std::fs::read_to_string(
-        app_root.join("database/seeds/common/220_application_documents.sql"),
-    )
-    .expect("read application document seed");
-
-    assert!(documents.contains("sdkwork-birdcoder2"));
-    for slug in ["privacy", "terms", "support"] {
-        assert!(
-            documents.contains(&format!("'{slug}'")),
-            "missing application document slug {slug}"
-        );
-    }
     for locale in ["zh-CN", "en-US"] {
+        let documents = std::fs::read_to_string(
+            app_root.join(format!(
+                "database/seeds/oems/birdcoder/locales/{locale}/220_application_documents.sql"
+            )),
+        )
+        .unwrap_or_else(|error| panic!("read {locale} application document seed: {error}"));
+
+        assert!(documents.contains("sdkwork-birdcoder2"));
+        for slug in ["privacy", "terms", "support"] {
+            assert!(
+                documents.contains(&format!("'{slug}'")),
+                "missing application document slug {slug} in {locale}"
+            );
+        }
         assert!(
-            documents.contains(locale),
+            documents.contains(&format!("'{locale}'")),
             "application documents must seed locale {locale}"
         );
+        assert!(
+            documents.contains("'published'"),
+            "application documents must be published so the docs pages resolve after install in {locale}"
+        );
     }
-    assert!(
-        documents.contains("'published'"),
-        "application documents must be published so the docs pages resolve after install"
-    );
 }
 
 /// Catalog initialization must populate the localized label columns, not only

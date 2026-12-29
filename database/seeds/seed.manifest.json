@@ -19,7 +19,18 @@
     "minimal": {
       "common": [],
       "locales": {
-        "zh-CN": []
+        "zh-CN": [],
+        "en-US": []
+      },
+      "oems": {
+        "birdcoder": {
+          "common": [],
+          "locales": {}
+        },
+        "aidaxuesheng": {
+          "common": [],
+          "locales": {}
+        }
       }
     },
     "standard": {
@@ -40,11 +51,28 @@
         "common/121_sdk_releases_01.sql",
         "common/121_sdk_releases_02.sql",
         "common/200_platform_policies.sql",
-        "common/210_industry_standards.sql",
-        "common/220_application_documents.sql"
+        "common/210_industry_standards.sql"
       ],
       "locales": {
-        "zh-CN": []
+        "zh-CN": [],
+        "en-US": []
+      },
+      "oems": {
+        "birdcoder": {
+          "common": [],
+          "locales": {
+            "zh-CN": [
+              "oems/birdcoder/locales/zh-CN/220_application_documents.sql"
+            ],
+            "en-US": [
+              "oems/birdcoder/locales/en-US/220_application_documents.sql"
+            ]
+          }
+        },
+        "aidaxuesheng": {
+          "common": [],
+          "locales": {}
+        }
       }
     }
   },
@@ -54,13 +82,28 @@
     "zh-CN": {
       "version": "1.0.0",
       "required": true,
-      "checksum": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "files": []
     },
     "en-US": {
       "version": "1.0.0",
       "required": false,
-      "checksum": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": []
+    }
+  },
+  "oems": {
+    "birdcoder": {
+      "version": "1.1.0",
+      "checksum": "sha256:af956f58bb790f1a03c5e7bafe108dda2376e3d64d7c58421925e9a9f3678527",
+      "files": [
+        "oems/birdcoder/locales/zh-CN/220_application_documents.sql",
+        "oems/birdcoder/locales/en-US/220_application_documents.sql"
+      ]
+    },
+    "aidaxuesheng": {
+      "version": "1.0.0",
+      "checksum": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "files": []
     }
   }

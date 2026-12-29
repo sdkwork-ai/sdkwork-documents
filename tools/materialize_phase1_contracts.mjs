@@ -1313,9 +1313,9 @@ CREATE INDEX IF NOT EXISTS idx_documents_audit_log_document ON documents_audit_l
 );
 
 const seedLocales = ["zh-CN", "en-US", "ja-JP", "de-DE", "fr-FR", "ru-RU", "ko-KR"];
-// sha256 of the empty JSON array `[]`; the canonical checksum for a locale set with no files yet.
+// sha256 of empty content; the canonical checksum for a locale set with no files yet.
 const emptyLocaleSetChecksum =
-  "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945";
+  "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 
 writeJsonIfMissing("database/seeds/seed.manifest.json", {
   schemaVersion: 1,
