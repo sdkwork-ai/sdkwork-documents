@@ -70,7 +70,7 @@ the document set on the first startup after migration.
 This module is in **initialization state** for greenfield deployments:
 
 1. **Baseline**: `database/ddl/baseline/{engine}/0001_documents_baseline.sql` contains the consolidated active DDL snapshot (document center, categories/tags, Drive revisions, and the developer catalog).
-2. **Migrations**: `database/migrations/{engine}/` carries ordered incremental changes; `0008_documents_retire_legacy_revision_audit.up.sql` retires the pre-Drive `documents_revision` and `documents_audit_log` tables.
+2. **Migrations** - `database/migrations/{engine}/` carries 8 ordered incremental migration(s); the committed baseline plus these migrations replay to the current contract.
 3. **Drift**: run `pnpm db:drift:check` before release.
 
 ## Commands
