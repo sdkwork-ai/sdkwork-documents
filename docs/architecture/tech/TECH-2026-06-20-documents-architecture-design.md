@@ -14,7 +14,9 @@ Authenticated app surfaces under /app/v3/api.
 Operator surfaces under /backend/v3/api.
 
 ## Database And Storage Design
-Tables use documents_ prefix: documents_document, documents_revision, documents_audit_log.
+Tables use documents_ prefix: documents_document, documents_document_revision,
+documents_category, documents_tag, documents_document_tag, and the developer catalog tables
+(documents_catalog_*, documents_api_*, documents_sdk_*).
 
 ## Framework Integration
 - sdkwork-web-framework for HTTP *-api surfaces

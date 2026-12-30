@@ -1,83 +1,62 @@
-use sdkwork_content_documents_repository_sqlx::migrations::{
-    POSTGRES_CORE_MIGRATION, POSTGRES_REVISION_AUDIT_MIGRATION,
-};
+use sdkwork_content_documents_repository_sqlx::migrations::POSTGRES_DOCUMENTS_MODULE_BASELINE;
 
-const REQUIRED_TABLES: [&str; 3] = [
+const REQUIRED_TABLES: [&str; 6] = [
     "documents_document",
-    "documents_revision",
-    "documents_audit_log",
+    "documents_document_revision",
+    "documents_category",
+    "documents_tag",
+    "documents_document_tag",
+    "documents_catalog_sync",
 ];
 
-const REQUIRED_INDEXES: [&str; 5] = [
+const REQUIRED_INDEXES: [&str; 17] = [
     "idx_documents_document_tenant",
-    "idx_documents_revision_tenant",
-    "idx_documents_revision_document",
-    "idx_documents_audit_log_tenant",
-    "idx_documents_audit_log_document",
+    "uq_documents_document_public_slug",
+    "idx_documents_document_published",
+    "idx_documents_document_drive_binding",
+    "idx_documents_document_locale_slug",
+    "idx_documents_document_revision_document",
+    "idx_documents_document_revision_drive_node",
+    "idx_documents_document_tag_tag",
+    "idx_documents_api_surface_module_id",
+    "idx_documents_api_schema_surface_id",
+    "idx_documents_api_operation_surface_id",
+    "idx_documents_api_surface_category_surface_id",
+    "idx_documents_sdk_family_module_id",
+    "idx_documents_sdk_release_sdk_family_id",
+    "idx_documents_sdk_category_sdk_family_id",
+    "idx_documents_document_revision_document_id",
+    "idx_documents_document_tag_tag_id",
 ];
 
 #[test]
-fn migration_manifest_declares_documents_core_tables_and_indexes() {
-    for migration in [POSTGRES_CORE_MIGRATION, POSTGRES_REVISION_AUDIT_MIGRATION] {
-        for table in REQUIRED_TABLES {
-            assert!(
-                table.starts_with("documents_"),
-                "table name must use documents_ prefix: {table}"
-            );
-        }
+fn module_baseline_declares_active_document_tables_and_indexes() {
+    for table in REQUIRED_TABLES {
         assert!(
-            !migration.contains("CREATE TABLE IF NOT EXISTS document_"),
-            "migration must not declare legacy document_ tables"
+            table.starts_with("documents_"),
+            "table name must use documents_ prefix: {table}"
+        );
+        assert!(
+            POSTGRES_DOCUMENTS_MODULE_BASELINE.contains(table),
+            "module baseline must declare table {table}"
         );
     }
-
-    for migration in [POSTGRES_CORE_MIGRATION] {
+    for index in REQUIRED_INDEXES {
         assert!(
-            migration.contains("documents_document"),
-            "core migration must declare documents_document"
+            POSTGRES_DOCUMENTS_MODULE_BASELINE.contains(index),
+            "module baseline must declare index {index}"
         );
-        assert!(
-            migration.contains("idx_documents_document_tenant"),
-            "core migration must declare documents_document tenant index"
-        );
-    }
-
-    for migration in [POSTGRES_REVISION_AUDIT_MIGRATION] {
-        for table in ["documents_revision", "documents_audit_log"] {
-            assert!(
-                migration.contains(table),
-                "revision/audit migration must declare table {table}"
-            );
-        }
-        for index in [
-            "idx_documents_revision_tenant",
-            "idx_documents_revision_document",
-            "idx_documents_audit_log_tenant",
-            "idx_documents_audit_log_document",
-        ] {
-            assert!(
-                migration.contains(index),
-                "revision/audit migration must declare index {index}"
-            );
-        }
     }
 }
 
 #[test]
-fn migration_manifest_keeps_contract_tables_in_both_engines() {
-    for table in REQUIRED_TABLES {
-        assert!(
-            POSTGRES_CORE_MIGRATION.contains(table)
-                || POSTGRES_REVISION_AUDIT_MIGRATION.contains(table),
-            "postgres migrations must declare contract table {table}"
-        );
-    }
-
-    for index in REQUIRED_INDEXES {
-        assert!(
-            POSTGRES_CORE_MIGRATION.contains(index)
-                || POSTGRES_REVISION_AUDIT_MIGRATION.contains(index),
-            "postgres migrations must declare index {index}"
-        );
-    }
+fn module_baseline_does_not_reintroduce_retired_legacy_tables() {
+    assert!(
+        !POSTGRES_DOCUMENTS_MODULE_BASELINE.contains("CREATE TABLE IF NOT EXISTS documents_revision"),
+        "legacy documents_revision table must stay retired"
+    );
+    assert!(
+        !POSTGRES_DOCUMENTS_MODULE_BASELINE.contains("CREATE TABLE IF NOT EXISTS documents_audit_log"),
+        "legacy documents_audit_log table must stay retired"
+    );
 }

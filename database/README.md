@@ -7,7 +7,8 @@ Canonical authoritative-server lifecycle assets for `sdkwork-documents` under `D
 - `serviceCode`: `DOCUMENTS`
 - `owner`: `documents-platform`
 - `tablePrefix`: `documents_`
-- `contract tables`: 14, listed in `contract/schema.yaml`
+- `contract tables`: 16, listed in `contract/schema.yaml` (document center, categories/tags,
+  immutable Drive revisions, and the developer catalog)
 - `engine`: PostgreSQL only
 - `autoMigrate`: disabled by default
 - `seedOnBoot`: enabled; the runtime applies the standard seed profile on startup so a fresh
@@ -68,9 +69,9 @@ the document set on the first startup after migration.
 
 This module is in **initialization state** for greenfield deployments:
 
-1. **Baseline** — `database/ddl/baseline/{engine}/0001_documents_baseline.sql` contains the full DDL snapshot.
-2. **Migrations** — `database/migrations/{engine}/` is reserved for post-GA incremental schema changes only. It is intentionally empty at initialization.
-3. **Drift** — run `pnpm db:drift:check` before release.
+1. **Baseline**: `database/ddl/baseline/{engine}/0001_documents_baseline.sql` contains the consolidated active DDL snapshot (document center, categories/tags, Drive revisions, and the developer catalog).
+2. **Migrations**: `database/migrations/{engine}/` carries ordered incremental changes; `0008_documents_retire_legacy_revision_audit.up.sql` retires the pre-Drive `documents_revision` and `documents_audit_log` tables.
+3. **Drift**: run `pnpm db:drift:check` before release.
 
 ## Commands
 

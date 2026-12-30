@@ -60,15 +60,15 @@ Two governance facts constrain the shape of that feature:
    | view/download counters, favorites (later phase) | this repository | authoritative (market-owned telemetry) |
 
 4. **Naming.** Tables stay inside the single registered prefix `documents_` and use the module-local
-   `market` bounded-context segment (`documents_market_*`); the OpenAPI tag and API authority stay
+   `catalog` / `api` / `sdk` segments (`documents_catalog_*`, `documents_api_*`, `documents_sdk_*`,
+   including `documents_catalog_sync` for import bookkeeping); the OpenAPI tag and API authority stay
    `documents` (`sdkwork-documents-{open,app,backend}-api`). No second database prefix family and no
    new domain catalog entry is introduced.
-5. **Ingestion is a scanned bundle pushed through a contract endpoint.** A workspace scanner
-   (`tools/market/scan-workspace.mjs`) reads the declaration files listed in the Context, emits one
-   deterministic bundle with a content hash, and the backend ingest API
-   (`POST /backend/v3/api/market/sync-runs`) upserts idempotently by natural key, recording a
-   `sync_run` plus per-resource `sync_item` outcomes. Missing sources are marked `projection_state =
-   'missing'` rather than deleted.
+5. **Ingestion is a scanned bundle materialized into catalog tables.** The catalog seed generator
+   (`database/seeds/catalog/generate_catalog_seed.py`) scans the sibling module declarations and
+   emits deterministic seed files (`database/seeds/common/100_*` through `121_*`) plus
+   `documents_catalog_sync` bookkeeping; the catalog tables are read through the developer-catalog
+   app/backend APIs.
 6. **Delivery.** Anonymous browsing is out of scope for the first phase: the market pages are served
    by `sdkwork-documents-pc` behind the existing session gate, and the catalog is read through the
    generated app SDK (`@sdkwork/documents-app-sdk`).
@@ -92,14 +92,17 @@ Two governance facts constrain the shape of that feature:
 
 ## Consequences
 
-- The catalog can be wrong or stale only in a detectable way: every projected row carries
-  `source_ref` + `source_sha256` + `synced_at`, so drift is visible and repairs are a re-scan.
-- The market owns a small, clearly bounded set of new tables under `documents_market_*`; the existing
-  `documents_document` / `documents_revision` / `documents_audit_log` tables are untouched.
+- The catalog can be wrong or stale only in a detectable way: projected rows carry source path and
+  schema checksum metadata, and `documents_catalog_sync` records the last seed sync, so drift is
+  visible and repairs are a re-scan.
+- The catalog owns a small, clearly bounded set of tables under `documents_catalog_*`,
+  `documents_api_*`, and `documents_sdk_*`; the existing `documents_document`,
+  `documents_document_revision`, `documents_category`, `documents_tag`, and
+  `documents_document_tag` tables are untouched.
 - Category trees, operator curation, and telemetry are durable across re-scans because they are not
   derived from source repositories.
-- The scanner is a developer/CI tool, not a runtime dependency; the runtime path is the ingest API
-  plus ordinary catalog reads.
+- The scanner is a developer/CI tool, not a runtime dependency; the runtime path is the
+  developer-catalog APIs plus ordinary catalog reads.
 - Reviewers can audit compliance with the "no parallel registry" rule by checking the field authority
   matrix above against the generated DDL and DTO surface.
 

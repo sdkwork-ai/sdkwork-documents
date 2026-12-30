@@ -9,18 +9,6 @@
       "lifecycle_status": "active"
     },
     {
-      "table_name": "documents_revision",
-      "owner": "documents-platform",
-      "compliance_level": "L2",
-      "lifecycle_status": "active"
-    },
-    {
-      "table_name": "documents_audit_log",
-      "owner": "documents-platform",
-      "compliance_level": "L2",
-      "lifecycle_status": "active"
-    },
-    {
       "table_name": "documents_catalog_category",
       "owner": "documents-platform",
       "compliance_level": "L2",
@@ -82,6 +70,30 @@
     },
     {
       "table_name": "documents_catalog_sync",
+      "owner": "documents-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "documents_document_revision",
+      "owner": "documents-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "documents_category",
+      "owner": "documents-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "documents_tag",
+      "owner": "documents-platform",
+      "compliance_level": "L2",
+      "lifecycle_status": "active"
+    },
+    {
+      "table_name": "documents_document_tag",
       "owner": "documents-platform",
       "compliance_level": "L2",
       "lifecycle_status": "active"

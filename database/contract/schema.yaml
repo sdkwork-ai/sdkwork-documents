@@ -12,12 +12,6 @@ tables:
   - name: documents_document
     lifecycle_status: active
     owner: documents-platform
-  - name: documents_revision
-    lifecycle_status: active
-    owner: documents-platform
-  - name: documents_audit_log
-    lifecycle_status: active
-    owner: documents-platform
   - name: documents_catalog_category
     lifecycle_status: active
     owner: documents-platform
@@ -49,5 +43,17 @@ tables:
     lifecycle_status: active
     owner: documents-platform
   - name: documents_catalog_sync
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_document_revision
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_category
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_tag
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_document_tag
     lifecycle_status: active
     owner: documents-platform

@@ -1189,10 +1189,16 @@ tables:
   - name: documents_document
     lifecycle_status: active
     owner: documents-platform
-  - name: documents_revision
+  - name: documents_document_revision
     lifecycle_status: active
     owner: documents-platform
-  - name: documents_audit_log
+  - name: documents_category
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_tag
+    lifecycle_status: active
+    owner: documents-platform
+  - name: documents_document_tag
     lifecycle_status: active
     owner: documents-platform
 `,
@@ -1214,13 +1220,25 @@ writeJsonIfMissing("database/contract/table-registry.json", {
       lifecycle_status: "active",
     },
     {
-      table_name: "documents_revision",
+      table_name: "documents_document_revision",
       owner: "documents-platform",
       compliance_level: "L2",
       lifecycle_status: "active",
     },
     {
-      table_name: "documents_audit_log",
+      table_name: "documents_category",
+      owner: "documents-platform",
+      compliance_level: "L2",
+      lifecycle_status: "active",
+    },
+    {
+      table_name: "documents_tag",
+      owner: "documents-platform",
+      compliance_level: "L2",
+      lifecycle_status: "active",
+    },
+    {
+      table_name: "documents_document_tag",
       owner: "documents-platform",
       compliance_level: "L2",
       lifecycle_status: "active",
@@ -1242,31 +1260,53 @@ CREATE TABLE IF NOT EXISTS documents_document (
 );
 CREATE INDEX IF NOT EXISTS idx_documents_document_tenant ON documents_document (tenant_id);
 
-CREATE TABLE IF NOT EXISTS documents_revision (
+CREATE TABLE IF NOT EXISTS documents_document_revision (
   id UUID PRIMARY KEY,
   tenant_id BIGINT NOT NULL,
-  document_id UUID NOT NULL,
-  revision_number BIGINT NOT NULL,
-  title TEXT NOT NULL,
-  body TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'draft',
-  created_by BIGINT NOT NULL,
+  document_id UUID NOT NULL REFERENCES documents_document (id) ON DELETE CASCADE,
+  locale TEXT NOT NULL,
+  slug TEXT,
+  drive_space_id TEXT,
+  drive_node_id TEXT,
+  content_checksum_sha256 TEXT,
+  content_version BIGINT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS idx_documents_revision_tenant ON documents_revision (tenant_id);
-CREATE INDEX IF NOT EXISTS idx_documents_revision_document ON documents_revision (document_id);
+CREATE INDEX IF NOT EXISTS idx_documents_document_revision_document
+  ON documents_document_revision (tenant_id, document_id, content_version DESC);
 
-CREATE TABLE IF NOT EXISTS documents_audit_log (
+CREATE TABLE IF NOT EXISTS documents_category (
   id UUID PRIMARY KEY,
   tenant_id BIGINT NOT NULL,
-  document_id UUID NOT NULL,
-  action TEXT NOT NULL,
-  actor_id BIGINT NOT NULL,
-  payload_json TEXT NOT NULL DEFAULT '{}',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  app_key TEXT NOT NULL DEFAULT 'sdkwork-cloudrouter',
+  slug TEXT NOT NULL,
+  name TEXT NOT NULL,
+  name_en TEXT,
+  description TEXT,
+  sort_order BIGINT NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT ux_documents_category_slug UNIQUE (tenant_id, app_key, slug)
 );
-CREATE INDEX IF NOT EXISTS idx_documents_audit_log_tenant ON documents_audit_log (tenant_id);
-CREATE INDEX IF NOT EXISTS idx_documents_audit_log_document ON documents_audit_log (document_id);
+
+CREATE TABLE IF NOT EXISTS documents_tag (
+  id UUID PRIMARY KEY,
+  tenant_id BIGINT NOT NULL,
+  app_key TEXT NOT NULL DEFAULT 'sdkwork-cloudrouter',
+  slug TEXT NOT NULL,
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT ux_documents_tag_slug UNIQUE (tenant_id, app_key, slug)
+);
+
+CREATE TABLE IF NOT EXISTS documents_document_tag (
+  tenant_id BIGINT NOT NULL,
+  document_id UUID NOT NULL REFERENCES documents_document (id) ON DELETE CASCADE,
+  tag_id UUID NOT NULL REFERENCES documents_tag (id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (document_id, tag_id)
+);
 `,
 );
 
@@ -1284,31 +1324,51 @@ CREATE TABLE IF NOT EXISTS documents_document (
 );
 CREATE INDEX IF NOT EXISTS idx_documents_document_tenant ON documents_document (tenant_id);
 
-CREATE TABLE IF NOT EXISTS documents_revision (
+CREATE TABLE IF NOT EXISTS documents_document_revision (
   id TEXT PRIMARY KEY NOT NULL,
   tenant_id INTEGER NOT NULL,
   document_id TEXT NOT NULL,
-  revision_number INTEGER NOT NULL,
-  title TEXT NOT NULL,
-  body TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'draft',
-  created_by INTEGER NOT NULL,
+  locale TEXT NOT NULL,
+  slug TEXT,
+  drive_space_id TEXT,
+  drive_node_id TEXT,
+  content_checksum_sha256 TEXT,
+  content_version INTEGER NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
-CREATE INDEX IF NOT EXISTS idx_documents_revision_tenant ON documents_revision (tenant_id);
-CREATE INDEX IF NOT EXISTS idx_documents_revision_document ON documents_revision (document_id);
+CREATE INDEX IF NOT EXISTS idx_documents_document_revision_document
+  ON documents_document_revision (tenant_id, document_id, content_version DESC);
 
-CREATE TABLE IF NOT EXISTS documents_audit_log (
+CREATE TABLE IF NOT EXISTS documents_category (
   id TEXT PRIMARY KEY NOT NULL,
   tenant_id INTEGER NOT NULL,
-  document_id TEXT NOT NULL,
-  action TEXT NOT NULL,
-  actor_id INTEGER NOT NULL,
-  payload_json TEXT NOT NULL DEFAULT '{}',
+  app_key TEXT NOT NULL DEFAULT 'sdkwork-cloudrouter',
+  slug TEXT NOT NULL,
+  name TEXT NOT NULL,
+  name_en TEXT,
+  description TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS documents_tag (
+  id TEXT PRIMARY KEY NOT NULL,
+  tenant_id INTEGER NOT NULL,
+  app_key TEXT NOT NULL DEFAULT 'sdkwork-cloudrouter',
+  slug TEXT NOT NULL,
+  name TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
-CREATE INDEX IF NOT EXISTS idx_documents_audit_log_tenant ON documents_audit_log (tenant_id);
-CREATE INDEX IF NOT EXISTS idx_documents_audit_log_document ON documents_audit_log (document_id);
+
+CREATE TABLE IF NOT EXISTS documents_document_tag (
+  tenant_id INTEGER NOT NULL,
+  document_id TEXT NOT NULL,
+  tag_id TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (document_id, tag_id)
+);
 `,
 );
 
@@ -1490,7 +1550,9 @@ Authenticated app surfaces under ${appPrefix}.
 Operator surfaces under ${backendPrefix}.
 
 ## Database And Storage Design
-Tables use documents_ prefix: documents_document, documents_revision, documents_audit_log.
+Tables use documents_ prefix: documents_document, documents_document_revision,
+documents_category, documents_tag, documents_document_tag, and the developer catalog tables
+(documents_catalog_*, documents_api_*, documents_sdk_*).
 
 ## Framework Integration
 - sdkwork-web-framework for HTTP *-api surfaces

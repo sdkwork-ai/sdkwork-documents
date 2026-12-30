@@ -38,7 +38,8 @@ User decisions that shape this ADR:
 - Drive gains a dedicated space type `documents` in the `DriveSpace.spaceType` enum, so a documents
   space is distinguishable from personal, team, knowledge-base, and website spaces.
 - The documents service provisions exactly one space per tenant plus application key, named
-  `<App Name> 文档中心`, and records its id in `documents_space_binding`.
+  `<App Name> 文档中心`, and stores the resolved Drive space id on each document binding
+  (`documents_document.drive_space_id`).
 - Space layout is stable, human-readable, and locale-first:
 
 ```text
@@ -61,14 +62,13 @@ User decisions that shape this ADR:
 | Data | Owner | Storage |
 | --- | --- | --- |
 | Rich-text body | Drive | Drive file node in the documents space |
-| Document id, slug, locale, title, summary, status, version, publish state | documents | `documents_page` |
-| Drive space binding and node reference | documents | `documents_page.drive_space_id`, `drive_node_id`, `drive_content_version` |
-| Sanitized delivery projection (`content_html`, `content_hash`) | documents | `documents_page_revision` |
-| Audit trail | documents | `documents_audit_log` |
+| Document id, slug, locale, title, summary, status, category, tags, publish state | documents | `documents_document`, `documents_category`, `documents_tag` |
+| Drive space binding and node reference | documents | `documents_document.drive_space_id`, `drive_node_id`, `drive_content_version` |
+| Revision history (Drive node, checksum, content version) | documents | `documents_document_revision` |
 
-The delivery projection is a cache, not a second source of truth: it is written only by a publish
-operation that first reads the Drive node, and it is invalidated by unpublish, delete, or a new
-publish. Drive remains the only place an author edits content.
+Published content is read from Drive and recorded as an immutable `documents_document_revision`
+row; the document row carries the current delivery metadata and Drive binding. Drive remains the
+only place an author edits content.
 
 ### D4. Drive content through Rust crates
 
@@ -155,7 +155,7 @@ CloudRouter admin integration:
 
 - The current `/privacy`, `/terms`, `/cookies` static pages become the seed content for the
   documents space: a one-time import uploads the three policy documents to Drive, creates
-  `documents_page` rows with stable slugs, and publishes revision 1.
+  `documents_document` rows with stable slugs, and publishes revision 1.
 - `/privacy`, `/terms`, `/cookies` become compatibility redirects to `/docs/<slug>`.
 - The static `@sdkwork/documents-pc-legal` package remains only as migration source and is removed
   from the portal route table once the Drive-backed pages serve the same content.
@@ -163,20 +163,21 @@ CloudRouter admin integration:
 ## 3. Data model (PostgreSQL, prefix `documents_`)
 
 ```text
-documents_space_binding   tenant_id, app_key, space_id, status, created_at, updated_at
-documents_page            id, tenant_id, app_key, locale, slug, title, summary,
-                          drive_space_id, drive_node_id, drive_content_version,
-                          status(draft|published|archived), published_revision_id,
-                          version, created_by, updated_by, created_at, updated_at
-documents_page_revision   id, page_id, revision_number, content_html, content_hash,
-                          drive_node_id, drive_content_version, created_by, created_at
-documents_audit_log       id, tenant_id, page_id, action, actor_id, payload_json, created_at
-UNIQUE (tenant_id, app_key, locale, slug)
-UNIQUE (tenant_id, app_key, id)  -- id is globally generated, tenant checks stay explicit
+documents_document           id, tenant_id, title, body, status, app_key, slug, locale,
+                             summary, category, sort_order, published_at,
+                             drive_space_id, drive_node_id, drive_content_version,
+                             content_source, created_at, updated_at
+documents_document_revision  id, tenant_id, document_id, locale, slug, drive_space_id,
+                             drive_node_id, content_checksum_sha256, content_version, created_at
+documents_category           id, tenant_id, app_key, slug, name, name_en, description,
+                             sort_order, status, created_at, updated_at
+documents_tag                id, tenant_id, app_key, slug, name, created_at
+documents_document_tag       tenant_id, document_id, tag_id, created_at
+UNIQUE (tenant_id, app_key, locale, slug) WHERE slug IS NOT NULL
 ```
 
-- Rich text is not stored twice in `documents_page`; only the published revision stores
-  `content_html`.
+- Document metadata and the delivery body stay on `documents_document`; every publish records an
+  immutable `documents_document_revision` row, and category/tag assignments are normalized.
 - Draft preview reads Drive directly and does not create a revision.
 
 ## 4. Phases and acceptance gates
