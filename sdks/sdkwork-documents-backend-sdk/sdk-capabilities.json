@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:ead5541f9ddd202ada0382a4c70004a5910254253565f0ebe28e98269ed74e0b",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-documents-backend-sdk",
+  "sdkName": "sdkwork-documents-backend-sdk",
+  "title": "SDKWork Documents Backend API SDK",
+  "sdkOwner": "sdkwork-documents",
+  "apiAuthority": "sdkwork-documents-backend-api",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkDocumentsBackendClient",
+  "packageName": "@sdkwork/documents-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/documents-backend-sdk",
+      "transportPackageName": "sdkwork-documents-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-documents-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-documents-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-documents-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/documents-backend-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "documents",
+      "tag": "documents",
+      "operations": [
+        {
+          "operationId": "documents.list",
+          "callPath": "documents.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/documents",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.create",
+          "callPath": "documents.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/documents",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.retrieve",
+          "callPath": "documents.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.update",
+          "callPath": "documents.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.delete",
+          "callPath": "documents.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/documents-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-documents-backend-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node sdks/standardize-documents-sdk-family.mjs --check",
+      "node sdks/test/verify-sdk-ownership-boundaries.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

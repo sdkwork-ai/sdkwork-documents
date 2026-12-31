@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:c16d8d1b34dd6a7ee00047548319378d8c38191bcd4a189bb5b2b8e35f7fcfdb",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-documents-app-sdk",
+  "sdkName": "sdkwork-documents-app-sdk",
+  "title": "SDKWork Documents App API SDK",
+  "sdkOwner": "sdkwork-documents",
+  "apiAuthority": "sdkwork-documents-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "anonymous",
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkDocumentsAppClient",
+  "packageName": "@sdkwork/documents-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/documents-app-sdk",
+      "transportPackageName": "sdkwork-documents-app-sdk-generated-typescript",
+      "workspace": "sdkwork-documents-app-sdk-typescript",
+      "generatedOutput": "sdkwork-documents-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-documents-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/documents-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "developerCatalog",
+      "tag": "developerCatalog",
+      "operations": [
+        {
+          "operationId": "developerCatalog.overviewRetrieve",
+          "callPath": "developerCatalog.overviewRetrieve",
+          "action": "overviewRetrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/overview",
+          "auth": "dual-token",
+          "summary": "Developer catalog overview and facets"
+        },
+        {
+          "operationId": "developerCatalog.categoriesList",
+          "callPath": "developerCatalog.categoriesList",
+          "action": "categoriesList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/categories",
+          "auth": "dual-token",
+          "summary": "Developer catalog categories"
+        },
+        {
+          "operationId": "developerCatalog.languagesList",
+          "callPath": "developerCatalog.languagesList",
+          "action": "languagesList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/languages",
+          "auth": "dual-token",
+          "summary": "SDK language catalog"
+        },
+        {
+          "operationId": "developerCatalog.apisList",
+          "callPath": "developerCatalog.apisList",
+          "action": "apisList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/apis",
+          "auth": "dual-token",
+          "summary": "List API surfaces across the SDKWork workspace"
+        },
+        {
+          "operationId": "developerCatalog.apiRetrieve",
+          "callPath": "developerCatalog.apiRetrieve",
+          "action": "apiRetrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/apis/{surfaceId}",
+          "auth": "dual-token",
+          "summary": "Retrieve one API surface"
+        },
+        {
+          "operationId": "developerCatalog.apiSchemaRetrieve",
+          "callPath": "developerCatalog.apiSchemaRetrieve",
+          "action": "apiSchemaRetrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/apis/{surfaceId}/schema",
+          "auth": "dual-token",
+          "summary": "Retrieve the stored OpenAPI document for one API surface"
+        },
+        {
+          "operationId": "developerCatalog.apiOperationsList",
+          "callPath": "developerCatalog.apiOperationsList",
+          "action": "apiOperationsList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/apis/{surfaceId}/operations",
+          "auth": "dual-token",
+          "summary": "List normalized operations for one API surface"
+        },
+        {
+          "operationId": "developerCatalog.sdksList",
+          "callPath": "developerCatalog.sdksList",
+          "action": "sdksList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/sdks",
+          "auth": "dual-token",
+          "summary": "List generated SDK families across the SDKWork workspace"
+        },
+        {
+          "operationId": "developerCatalog.sdkRetrieve",
+          "callPath": "developerCatalog.sdkRetrieve",
+          "action": "sdkRetrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/developer_catalog/sdks/{sdkId}",
+          "auth": "dual-token",
+          "summary": "Retrieve one SDK family with its language releases"
+        }
+      ]
+    },
+    {
+      "name": "documentCategories.categories",
+      "tag": "documentCategories",
+      "operations": [
+        {
+          "operationId": "categories.list",
+          "callPath": "documentCategories.categories.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/categories",
+          "auth": "dual-token",
+          "summary": "List document categories"
+        },
+        {
+          "operationId": "categories.create",
+          "callPath": "documentCategories.categories.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/documents/categories",
+          "auth": "dual-token",
+          "summary": "Create a document category"
+        },
+        {
+          "operationId": "categories.update",
+          "callPath": "documentCategories.categories.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/documents/categories/{categoryId}",
+          "auth": "dual-token",
+          "summary": "Update a document category"
+        },
+        {
+          "operationId": "categories.delete",
+          "callPath": "documentCategories.categories.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/documents/categories/{categoryId}",
+          "auth": "dual-token",
+          "summary": "Delete a document category"
+        }
+      ]
+    },
+    {
+      "name": "documentIdentity.identity",
+      "tag": "documentIdentity",
+      "operations": [
+        {
+          "operationId": "identity.retrieve",
+          "callPath": "documentIdentity.identity.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/{documentId}/identity",
+          "auth": "dual-token",
+          "summary": "Read editable public identity"
+        },
+        {
+          "operationId": "identity.update",
+          "callPath": "documentIdentity.identity.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/documents/{documentId}/identity",
+          "auth": "dual-token",
+          "summary": "Update locale and slug"
+        }
+      ]
+    },
+    {
+      "name": "documentOverview.overview",
+      "tag": "documentOverview",
+      "operations": [
+        {
+          "operationId": "overview.list",
+          "callPath": "documentOverview.overview.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/overview",
+          "auth": "dual-token",
+          "summary": "List document center rows with status, locale, slug, and updated time"
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "tag": "documents",
+      "operations": [
+        {
+          "operationId": "documents.list",
+          "callPath": "documents.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.create",
+          "callPath": "documents.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/documents",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.retrieve",
+          "callPath": "documents.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.update",
+          "callPath": "documents.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "documents.delete",
+          "callPath": "documents.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/documents/{documentId}",
+          "auth": "dual-token",
+          "summary": "Delete one document"
+        },
+        {
+          "operationId": "documents.publicList",
+          "callPath": "documents.publicList",
+          "action": "publicList",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/public",
+          "auth": "anonymous",
+          "summary": "List published documents for public delivery"
+        },
+        {
+          "operationId": "documents.publicRetrieve",
+          "callPath": "documents.publicRetrieve",
+          "action": "publicRetrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/public/{documentRef}",
+          "auth": "anonymous",
+          "summary": "Read one published document by slug or id"
+        },
+        {
+          "operationId": "documents.driveBinding",
+          "callPath": "documents.driveBinding",
+          "action": "driveBinding",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/documents/{documentId}/drive_binding",
+          "auth": "dual-token",
+          "summary": "Bind or clear the Drive node that stores this document body"
+        }
+      ]
+    },
+    {
+      "name": "documents.sdkReference",
+      "tag": "documents",
+      "operations": [
+        {
+          "operationId": "sdkReference.archivesCreate",
+          "callPath": "documents.sdkReference.archivesCreate",
+          "action": "archivesCreate",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/sdk_reference/archives",
+          "auth": "dual-token",
+          "summary": ""
+        },
+        {
+          "operationId": "sdkReference.documentationCreate",
+          "callPath": "documents.sdkReference.documentationCreate",
+          "action": "documentationCreate",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/sdk_reference/documentation",
+          "auth": "dual-token",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "documentTags.tags",
+      "tag": "documentTags",
+      "operations": [
+        {
+          "operationId": "tags.list",
+          "callPath": "documentTags.tags.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/tags",
+          "auth": "dual-token",
+          "summary": "List reusable document tags"
+        }
+      ]
+    },
+    {
+      "name": "documentTaxonomy.taxonomy",
+      "tag": "documentTaxonomy",
+      "operations": [
+        {
+          "operationId": "taxonomy.retrieve",
+          "callPath": "documentTaxonomy.taxonomy.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/{documentId}/taxonomy",
+          "auth": "dual-token",
+          "summary": "Read document category and tags"
+        },
+        {
+          "operationId": "taxonomy.update",
+          "callPath": "documentTaxonomy.taxonomy.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/documents/{documentId}/taxonomy",
+          "auth": "dual-token",
+          "summary": "Update document category and tags"
+        }
+      ]
+    },
+    {
+      "name": "revisions.revision",
+      "tag": "revisions",
+      "operations": [
+        {
+          "operationId": "revision.list",
+          "callPath": "revisions.revision.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/{documentId}/revisions",
+          "auth": "dual-token",
+          "summary": "List Drive-backed published revisions"
+        },
+        {
+          "operationId": "revision.retrieve",
+          "callPath": "revisions.revision.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/documents/{documentId}/revisions/{revisionId}/content",
+          "auth": "dual-token",
+          "summary": "Read one revision body"
+        },
+        {
+          "operationId": "revision.restore",
+          "callPath": "revisions.revision.restore",
+          "action": "restore",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/documents/{documentId}/revisions/{revisionId}/restore",
+          "auth": "dual-token",
+          "summary": "Restore a revision as a new version"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/documents-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-documents-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node sdks/standardize-documents-sdk-family.mjs --check",
+      "node sdks/test/verify-sdk-ownership-boundaries.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
